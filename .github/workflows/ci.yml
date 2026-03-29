@@ -40,13 +40,13 @@ jobs:
         run: dotnet pack $env:SOLUTION_PATH -c $env:CONFIGURATION --no-build -o "$PWD/artifacts/packages"
 
       - name: Upload test artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: artifacts/test-results
 
       - name: Upload packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-packages
           path: artifacts/packages
