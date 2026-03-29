@@ -1,0 +1,24 @@
+{
+  "chat.useCustomizationsInParentRepositories": true,
+  "github.copilot.chat.organizationInstructions.enabled": true,
+  "github.copilot.chat.organizationCustomAgents.enabled": true,
+  "github.copilot.chat.agent.enabled": true,
+  "editor.formatOnSave": false,
+  "dotnet.defaultSolution": "Legion.sln",
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "github.copilot.chat.reviewSelection.instructions": [
+    {
+      "file": ".github/instructions/csharp.instructions.md"
+    },
+    {
+      "file": ".github/instructions/public-api.instructions.md"
+    }
+  ]
+}

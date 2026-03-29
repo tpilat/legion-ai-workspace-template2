@@ -1,0 +1,66 @@
+name: sonarqube-community
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+
+env:
+  SOLUTION_PATH: Legion.sln
+  CONFIGURATION: Release
+
+jobs:
+  sonar:
+    if: vars.ENABLE_SONARQUBE == 'true'
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install SonarScanner for .NET
+        shell: pwsh
+        run: dotnet tool install --global dotnet-sonarscanner
+
+      - name: Begin Sonar analysis
+        shell: pwsh
+        env:
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          dotnet-sonarscanner begin
+          /k:"Legion"
+          /n:"Legion"
+          /d:sonar.host.url="$env:SONAR_HOST_URL"
+          /d:sonar.token="$env:SONAR_TOKEN"
+
+      - name: Restore
+        run: dotnet restore $env:SOLUTION_PATH
+
+      - name: Build
+        run: dotnet build $env:SOLUTION_PATH -c $env:CONFIGURATION --no-restore
+
+      - name: Test
+        run: dotnet test $env:SOLUTION_PATH -c $env:CONFIGURATION --no-build --logger "trx;LogFileName=tests.trx" --results-directory "$PWD/artifacts/test-results"
+
+      - name: End Sonar analysis
+        shell: pwsh
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: dotnet-sonarscanner end /d:sonar.token="$env:SONAR_TOKEN"

@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Legion.Benchmarks",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/Legion.Benchmarks/bin/Release/net10.0/Legion.Benchmarks.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "preLaunchTask": "Legion: Build"
+    }
+  ]
+}

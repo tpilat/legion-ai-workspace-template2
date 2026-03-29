@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Legion: Restore",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "restore",
+        "Legion.sln"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Legion: Build",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "Legion.sln",
+        "-c",
+        "Release",
+        "--no-restore"
+      ],
+      "dependsOn": "Legion: Restore",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Legion: Test",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "Legion.sln",
+        "-c",
+        "Release",
+        "--no-build"
+      ],
+      "dependsOn": "Legion: Build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Legion: Pack",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "pack",
+        "Legion.sln",
+        "-c",
+        "Release",
+        "--no-build",
+        "-o",
+        "./artifacts/packages"
+      ],
+      "dependsOn": "Legion: Build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Legion: Audit packages",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "package",
+        "list",
+        "Legion.sln",
+        "--vulnerable",
+        "--include-transitive"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Legion: Run benchmarks",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "src/Legion.Benchmarks/Legion.Benchmarks.csproj",
+        "-c",
+        "Release"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
